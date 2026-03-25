@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Elevate Business | Modern Demo</title>
+  <!-- Google Fonts + simple reset + Font Awesome CDN for crisp icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fefefe;
+      color: #1a1e2b;
+      scroll-behavior: smooth;
+      line-height: 1.5;
+    }
+
+    /* container utility */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* ========= NAVBAR ========= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02), 0 1px 0 rgba(0, 0, 0, 0.05);
+      z-index: 100;
+      padding: 18px 0;
+      transition: all 0.2s;
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #0f2b3d, #1b5e7a);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      transition: 0.2s;
+    }
+
+    .logo i {
+      background: none;
+      background-clip: unset;
+      -webkit-background-clip: unset;
+      color: #1e6f5c;
+      font-size: 1.7rem;
+      margin-right: 6px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.4rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #2c3e44;
+      transition: 0.2s ease;
+      font-size: 1rem;
+    }
+
+    .nav-links a:hover {
+      color: #1e6f5c;
+    }
+
+    .nav-links .contact-btn {
+      background: #1e6f5c;
+      color: white;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-weight: 600;
+      transition: all 0.25s;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .nav-links .contact-btn:hover {
+      background: #0f4e40;
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(30,111,92,0.2);
+    }
+
+    /* mobile toggle (hidden by default) */
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #1e6f5c;
+    }
+
+    /* ========= HERO SECTION ========= */
+    .hero {
+      padding: 80px 0 90px;
+      background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+    }
+
+    .hero-grid {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+
+    .hero-content {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .hero-badge {
+      background: #e0f2e9;
+      color: #1e6f5c;
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+      letter-spacing: 0.3px;
+    }
+
+    .hero-content h1 {
+      font-size: 3.3rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: #0a2b33;
+      margin-bottom: 20px;
+    }
+
+    .hero-content h1 span {
+      color: #1e6f5c;
+      border-bottom: 3px solid #cbd5e1;
+    }
+
+    .hero-description {
+      font-size: 1.2rem;
+      color: #3a5464;
+      max-width: 90%;
+      margin-bottom: 32px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: #1e6f5c;
+      color: white;
+      padding: 12px 32px;
+      border-radius: 40px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 14px rgba(30,111,92,0.25);
+    }
+
+    .btn-primary:hover {
+      background: #0f5a49;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 22px rgba(30,111,92,0.3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #cbdbe0;
+      color: #1e2f3a;
+      padding: 10px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: #1e6f5c;
+      color: #1e6f5c;
+      transform: translateY(-2px);
+    }
+
+    .hero-visual {
+      flex: 1;
+      background: #e9f3ef;
+      border-radius: 48px;
+      padding: 30px 20px;
+      text-align: center;
+      box-shadow: 0 25px 35px -12px rgba(0,0,0,0.08);
+    }
+
+    .hero-visual i {
+      font-size: 9rem;
+      color: #1e6f5c;
+      opacity: 0.8;
+    }
+
+    .hero-visual p {
+      margin-top: 20px;
+      font-weight: 500;
+      color: #2c5a66;
+    }
+
+    /* ========= SERVICES SECTION ========= */
+    .services {
+      padding: 90px 0;
+      background: #ffffff;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .section-header h2 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #0f2f3a;
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      font-size: 1.1rem;
+      color: #5b6f7c;
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    .services-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      justify-content: center;
+    }
+
+    .service-card {
+      background: #fefefe;
+      border-radius: 32px;
+      padding: 36px 28px;
+      flex: 1 1 280px;
+      max-width: 320px;
+      transition: all 0.3s ease;
+      border: 1px solid #eef2f0;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02);
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      border-color: #cfe6df;
+      box-shadow: 0 20px 30px -12px rgba(30,111,92,0.12);
+    }
+
+    .service-icon {
+      background: #e1f2ec;
+      width: 70px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 30px;
+      margin-bottom: 28px;
+    }
+
+    .service-icon i {
+      font-size: 2.4rem;
+      color: #1e6f5c;
+    }
+
+    .service-card h3 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #1e3d47;
+    }
+
+    .service-card p {
+      color: #527a6b;
+      line-height: 1.5;
+    }
+
+    /* ========= CONTACT SECTION ========= */
+    .contact {
+      padding: 80px 0;
+      background: #f4f9f6;
+    }
+
+    .contact-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 48px;
+      background: white;
+      border-radius: 56px;
+      padding: 48px 40px;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.05);
+      border: 1px solid #eef2f0;
+    }
+
+    .contact-info {
+      flex: 1;
+    }
+
+    .contact-info h3 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: #0f2f3a;
+    }
+
+    .contact-info p {
+      color: #446d62;
+      margin-bottom: 32px;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .contact-item i {
+      width: 44px;
+      height: 44px;
+      background: #e1f2ec;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 30px;
+      font-size: 1.3rem;
+      color: #1e6f5c;
+    }
+
+    .contact-item span {
+      font-weight: 500;
+      color: #1f3e47;
+    }
+
+    .contact-form {
+      flex: 1;
+    }
+
+    .form-group {
+      margin-bottom: 22px;
+    }
+
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 14px 18px;
+      font-family: 'Inter', sans-serif;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 28px;
+      font-size: 1rem;
+      background: #ffffff;
+      transition: 0.2s;
+    }
+
+    .form-group input:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: #1e6f5c;
+      box-shadow: 0 0 0 3px rgba(30,111,92,0.2);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .submit-btn {
+      background: #1e6f5c;
+      border: none;
+      color: white;
+      padding: 14px 32px;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      width: 100%;
+    }
+
+    .submit-btn:hover {
+      background: #0f5a49;
+      transform: translateY(-2px);
+    }
+
+    .form-message {
+      margin-top: 16px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    /* ========= FOOTER ========= */
+    .footer {
+      background: #0a262f;
+      color: #cddfda;
+      padding: 32px 0;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    /* responsive design */
+    @media (max-width: 900px) {
+      .container {
+        padding: 0 24px;
+      }
+      .hero-content h1 {
+        font-size: 2.6rem;
+      }
+      .hero-description {
+        max-width: 100%;
+      }
+      .contact-wrapper {
+        flex-direction: column;
+        padding: 32px 24px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 1.2rem;
+        padding: 24px 0 12px;
+        background: white;
+      }
+      .nav-links.show {
+        display: flex;
+      }
+      .menu-toggle {
+        display: block;
+      }
+      .nav-wrapper {
+        position: relative;
+      }
+      .hero-grid {
+        flex-direction: column;
+        text-align: center;
+      }
+      .hero-buttons {
+        justify-content: center;
+      }
+      .hero-visual {
+        width: 100%;
+      }
+      .services-grid {
+        gap: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR SECTION -->
+<nav class="navbar">
+  <div class="container nav-wrapper">
+    <div class="logo">
+      <i class="fas fa-chart-line"></i> Elevate<span style="color:#1e6f5c;">Biz</span>
+    </div>
+    <button class="menu-toggle" id="mobileMenuBtn" aria-label="menu">
+      <i class="fas fa-bars"></i>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact" class="contact-btn">Get in touch</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO SECTION (home anchor) -->
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div class="hero-content">
+      <div class="hero-badge"><i class="fas fa-rocket" style="margin-right: 6px;"></i> Next-gen business solutions</div>
+      <h1>Scale your brand <span>faster</span> with smart digital tools</h1>
+      <p class="hero-description">We help forward-thinking companies unlock growth, streamline operations, and create unforgettable digital experiences.</p>
+      <div class="hero-buttons">
+        <a href="#services" class="btn-primary">Explore services <i class="fas fa-arrow-right"></i></a>
+        <a href="#contact" class="btn-outline">Talk to us</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <i class="fas fa-chalkboard-user"></i>
+      <p>Innovation meets execution</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES SECTION -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-header">
+      <h2>What we deliver</h2>
+      <p>Comprehensive services crafted to elevate your business in the modern landscape</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-code"></i></div>
+        <h3>Web Solutions</h3>
+        <p>Custom websites, modern web apps, and high-performance platforms that drive engagement.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-chart-simple"></i></div>
+        <h3>Growth Analytics</h3>
+        <p>Data-driven insights & smart dashboards to optimize conversions and customer journey.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-bullhorn"></i></div>
+        <h3>Digital Marketing</h3>
+        <p>SEO, content strategy & paid campaigns that boost visibility and brand authority.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-headset"></i></div>
+        <h3>Consulting & Support</h3>
+        <p>Dedicated experts to guide strategy, tech stack, and 24/7 business assistance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-wrapper">
+      <div class="contact-info">
+        <h3>Let's build something great</h3>
+        <p>Whether you have a question or want to start a project — our team is ready to assist.</p>
+        <div class="contact-details">
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <span>hello@elevatebiz.com</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-phone-alt"></i>
+            <span>+1 (800) 456-7890</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>123 Innovation Drive, Austin, TX 78701</span>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <form id="demoContactForm">
+          <div class="form-group">
+            <input type="text" id="nameInput" placeholder="Full name *" required>
+          </div>
+          <div class="form-group">
+            <input type="email" id="emailInput" placeholder="Email address *" required>
+          </div>
+          <div class="form-group">
+            <input type="text" id="subjectInput" placeholder="Subject">
+          </div>
+          <div class="form-group">
+            <textarea id="msgInput" placeholder="How can we help you?"></textarea>
+          </div>
+          <button type="submit" class="submit-btn">Send Message <i class="fas fa-paper-plane"></i></button>
+          <div id="formFeedback" class="form-message"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER SECTION -->
+<footer class="footer">
+  <div class="container">
+    <p>© 2025 ElevateBiz — Modern business solutions. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- simple JS for mobile menu + contact form demo alert with validation -->
+<script>
+  (function() {
+    // Mobile menu toggle
+    const toggleBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+    if (toggleBtn && navLinks) {
+      toggleBtn.addEventListener('click', () => {
+        navLinks.classList.toggle('show');
+      });
+      // close menu when clicking any link (nice UX)
+      const allLinks = navLinks.querySelectorAll('a');
+      allLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          navLinks.classList.remove('show');
+        });
+      });
+    }
+
+    // Contact form submission demo (client side)
+    const contactForm = document.getElementById('demoContactForm');
+    const feedbackDiv = document.getElementById('formFeedback');
+
+    if (contactForm) {
+      contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const name = document.getElementById('nameInput')?.value.trim() || '';
+        const email = document.getElementById('emailInput')?.value.trim() || '';
+        const subject = document.getElementById('subjectInput')?.value.trim() || '';
+        const message = document.getElementById('msgInput')?.value.trim() || '';
+
+        if (!name || !email) {
+          feedbackDiv.innerHTML = '<span style="color:#c2410c;"><i class="fas fa-exclamation-circle"></i> Please enter your name and email address.</span>';
+          feedbackDiv.style.opacity = '1';
+          setTimeout(() => {
+            feedbackDiv.style.opacity = '0';
+            setTimeout(() => { feedbackDiv.innerHTML = ''; feedbackDiv.style.opacity = ''; }, 500);
+          }, 2800);
+          return;
+        }
+        
+        // simple email pattern check
+        const emailPattern = /^[^\s@]+@([^\s@]+\.)+[^\s@]+$/;
+        if (!emailPattern.test(email)) {
+          feedbackDiv.innerHTML = '<span style="color:#c2410c;"><i class="fas fa-envelope-open-text"></i> Please provide a valid email address.</span>';
+          setTimeout(() => { feedbackDiv.innerHTML = ''; }, 2500);
+          return;
+        }
+
+        // simulate successful submission (demo)
+        feedbackDiv.innerHTML = '<span style="color:#1e6f5c;"><i class="fas fa-check-circle"></i> Thanks ' + name + '! Our team will get back to you shortly.</span>';
+        // reset form fields
+        contactForm.reset();
+        
+        // clear feedback after 4 seconds
+        setTimeout(() => {
+          feedbackDiv.innerHTML = '';
+        }, 4000);
+      });
+    }
+
+    // additional smooth scroll for all anchor links (improves nav experience)
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        if (targetId === "#" || targetId === "") return;
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          e.preventDefault();
+          targetElement.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+          // update URL hash without jumping
+          history.pushState(null, null, targetId);
+        }
+      });
+    });
+  })();
+</script>
+</body>
+</html>
